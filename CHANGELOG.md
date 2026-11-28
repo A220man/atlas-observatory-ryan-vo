@@ -1,6 +1,19 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.8.0 — work-in-progress checkpoint
+
+## 1.8.1 — quantized-memory-benchmark checkpoint
+
+- Implemented Quantized Vector Memory & Temporal Staleness Evaluator:
+  - Compare float32, int8, and 1-bit RaBitQ vector quantization recall and memory footprint across agent memory namespaces
+  - Diagnose temporal staleness and interference aging across multi-session memory records
+  - All 14 tests passing
+
+
 
 Partial code published for continued development. Known issues: STATUS.md.
 

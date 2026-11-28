@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "goap-action-planner",
+  "current_feature": "quantized-memory-benchmark",
   "features": [
     {
       "id": "simulative-swarm-planner",
@@ -81,7 +81,7 @@
     {
       "id": "quantized-memory-benchmark",
       "title": "Quantized Vector Memory & Temporal Staleness Evaluator",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Compare float32, int8, and 1-bit RaBitQ vector quantization recall and memory footprint across agent memory namespaces",
         "Diagnose temporal staleness and interference aging across multi-session memory records"

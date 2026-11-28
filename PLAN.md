@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-goap-action-planner
+quantized-memory-benchmark
 
 ## Roadmap
 
@@ -49,7 +49,7 @@ Tests: `backend/tests/test_goap_planner.py`
 
 ### quantized-memory-benchmark — Quantized Vector Memory & Temporal Staleness Evaluator
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Compare float32, int8, and 1-bit RaBitQ vector quantization recall and memory footprint across agent memory namespaces

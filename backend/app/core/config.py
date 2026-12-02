@@ -46,6 +46,8 @@ class Settings:
     default_mcp_call_threshold: int
     shadow_pass_tokens: int
     current_feature: str
+    keycloak_client_id: str
+    keycloak_issuer: str
 
 
 def get_settings() -> Settings:
@@ -58,5 +60,6 @@ def get_settings() -> Settings:
         default_mcp_call_threshold=int(os.getenv("ATLAS_MCP_CALL_THRESHOLD", "2")),
         shadow_pass_tokens=int(os.getenv("ATLAS_SHADOW_PASS_TOKENS", "256")),
         current_feature=_read_current_feature(),
+        keycloak_client_id=os.getenv("ATLAS_KEYCLOAK_CLIENT_ID", "atlas-observatory").strip(),
+        keycloak_issuer=os.getenv("ATLAS_KEYCLOAK_ISSUER", "https://keycloak.example.com/realms/atlas").strip(),
     )
-

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, Request, status
+from fastapi import APIRouter, Depends, Request, status
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
@@ -18,6 +18,7 @@ from app.services.quantized_memory_benchmark import (
     compute_recall,
     compute_memory_footprint,
 )
+from app.oauth2 import get_current_user, get_current_viewer, get_current_operator, get_current_admin, TokenData
 
 router = APIRouter(prefix="/api/v1")
 
@@ -34,10 +35,12 @@ class QuantizationCompareRequest(BaseModel):
     "/quantized-memory-benchmark/compare",
     response_model=list[QuantizationResult],
     summary="Compare float32, int8, and 1-bit RaBitQ vector quantization",
+    dependencies=[Depends(get_current_user)],
 )
 def compare_quantization(
     payload: QuantizationCompareRequest,
     request: Request,
+    user: TokenData = Depends(get_current_user),
 ) -> list[QuantizationResult]:
     """Run quantization comparison across specified methods and return
     per-result records including reconstruction error, quantized data, and
@@ -58,9 +61,11 @@ def compare_quantization(
     "/quantized-memory-benchmark/comparison",
     response_model=list[ComparisonResult],
     summary="Return averaged comparison results per quantization method",
+    dependencies=[Depends(get_current_user)],
 )
 def get_comparison_summary(
     request: Request,
+    user: TokenData = Depends(get_current_user),
 ) -> list[ComparisonResult]:
     """Return a summary ComparisonResult per method based on the most recent
     quantization comparison stored in the application state.
@@ -81,10 +86,12 @@ def get_comparison_summary(
     "/quantized-memory-benchmark/quantize",
     response_model=QuantizationResult,
     summary="Quantize a vector using a single method",
+    dependencies=[Depends(get_current_user)],
 )
 def quantize_single(
     payload: QuantizationCompareRequest,
     request: Request,
+    user: TokenData = Depends(get_current_user),
 ) -> QuantizationResult:
     """Quantize the given vector using the first requested method and return
     a single QuantizationResult.
@@ -107,6 +114,7 @@ def quantize_single(
     "/quantized-memory-benchmark/method-info",
     response_model=dict[QuantizationMethod, dict[str, Any]],
     summary="Get memory footprint info per quantization method",
+    dependencies=[Depends(get_current_user)],
 )
 def method_info() -> dict[QuantizationMethod, dict[str, Any]]:
     """Return per-method memory footprint formula and example bytes for a

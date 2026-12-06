@@ -35,7 +35,7 @@ class QuantizationCompareRequest(BaseModel):
     "/quantized-memory-benchmark/compare",
     response_model=list[QuantizationResult],
     summary="Compare float32, int8, and 1-bit RaBitQ vector quantization",
-    dependencies=[Depends(get_current_user)],
+    dependencies=[Depends(get_current_operator)],
 )
 def compare_quantization(
     payload: QuantizationCompareRequest,
@@ -61,7 +61,7 @@ def compare_quantization(
     "/quantized-memory-benchmark/comparison",
     response_model=list[ComparisonResult],
     summary="Return averaged comparison results per quantization method",
-    dependencies=[Depends(get_current_user)],
+    dependencies=[Depends(get_current_viewer)],
 )
 def get_comparison_summary(
     request: Request,
@@ -86,7 +86,7 @@ def get_comparison_summary(
     "/quantized-memory-benchmark/quantize",
     response_model=QuantizationResult,
     summary="Quantize a vector using a single method",
-    dependencies=[Depends(get_current_user)],
+    dependencies=[Depends(get_current_viewer)],
 )
 def quantize_single(
     payload: QuantizationCompareRequest,
@@ -114,7 +114,7 @@ def quantize_single(
     "/quantized-memory-benchmark/method-info",
     response_model=dict[QuantizationMethod, dict[str, Any]],
     summary="Get memory footprint info per quantization method",
-    dependencies=[Depends(get_current_user)],
+    dependencies=[Depends(get_current_admin)],
 )
 def method_info() -> dict[QuantizationMethod, dict[str, Any]]:
     """Return per-method memory footprint formula and example bytes for a

@@ -61,11 +61,15 @@ Tests: `backend/tests/test_quantized_memory_benchmark.py`
 
 ### oidc-keycloak-rbac — OIDC PKCE Authentication, Keycloak SAML Broker & Role-Based Access Control
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Enforce OIDC Authorization Code + PKCE token verification with viewer, operator, and admin role guards on all API endpoints
 - Provide Keycloak realm configuration for upstream SAML identity brokering and guarded local demo mode
+
+Implementation: `backend/app/oauth2.py - OIDC PKCE token verification with role extraction (verify_token, get_current_viewer, get_current_operator, get_current_admin)`, `backend/app/api/routes.py - Role guards on all API endpoints: compare (operator), comparison/quantize (viewer), method-info (admin)`, `Dependencies enforced via FastAPI Depends() on each endpoint`
+
+Tests: `backend/tests/test_oauth2.py - Unit tests for token verification and role dependencies (10/10 passing)`, `Add integration test verifying role enforcement on API endpoints via TestClient`
 
 ### advisory-llm-adapters — Opt-In Advisory LLM Critique Adapters
 
